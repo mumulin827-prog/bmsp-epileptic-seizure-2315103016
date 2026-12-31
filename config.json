@@ -1,11 +1,11 @@
 {
   "course_name": "Biomedical Signal Processing - Fall 2026",
   "institution": "Huaqiao University",
-  "instructor": "Dr. DUAN Fang",
+  "instructor": "Dr. Duan Fang",
   "student_name": "Runze Lin",
   "student_id": "2315103016",
   "project_title": "Interpretable Feature-Based EEG Classification for Epileptic Seizure Detection",
   "date": "January 5, 2027",
-  "github_url": "https://github.com/YOUR_GITHUB_USERNAME/bmsp-epileptic-seizure",
+  "github_url": "https://github.com/mumulin827-prog/https-github.com-YOUR_GITHUB_USERNAME-bmsp-epileptic-seizu",
   "dataset_url": "https://www.kaggle.com/datasets/harunshimanto/epileptic-seizure-recognition"
 }

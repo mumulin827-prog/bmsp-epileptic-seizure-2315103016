@@ -154,6 +154,7 @@ REFERENCE = ParagraphStyle(
     parent=BODY_NO_INDENT,
     fontSize=9.0,
     leading=12.5,
+    alignment=TA_LEFT,
     leftIndent=18,
     firstLineIndent=-18,
     spaceAfter=3.5,
@@ -293,8 +294,8 @@ def draw_arrow(
 
 
 def pipeline_drawing() -> Drawing:
-    drawing = Drawing(16.0 * cm, 3.2 * cm)
-    y, h = 54, 28
+    drawing = Drawing(16.0 * cm, 3.8 * cm)
+    y, h = 48, 28
     boxes = [
         (4, 61, "Acquisition", "CSV + hash"),
         (78, 57, "Quality Check", "shape / NaN"),
@@ -309,7 +310,7 @@ def pipeline_drawing() -> Drawing:
     draw_text(
         drawing,
         190,
-        96,
+        drawing.height - 12,
         "Reproducible EEG Seizure Classification Pipeline",
         7.2,
         "#183A62",
@@ -543,12 +544,46 @@ class ReportDoc(BaseDocTemplate):
         self.cover_title = cover_title
         self.short_title = short_title
         self.document_label = document_label
+        cover_frame = Frame(2.6 * cm, 2.0 * cm, A4[0] - 5.2 * cm, A4[1] - 4.0 * cm, id="cover")
         body_frame = Frame(2.35 * cm, 1.8 * cm, A4[0] - 4.7 * cm, A4[1] - 3.75 * cm, id="body")
         self.addPageTemplates(
             [
+                PageTemplate(id="cover", frames=cover_frame, onPage=self.draw_cover),
                 PageTemplate(id="body", frames=body_frame, onPage=self.draw_body),
             ]
         )
+
+    def draw_cover(self, canvas, doc):
+        canvas.saveState()
+        canvas.setFillColor(HexColor("#111111"))
+        canvas.setFont("Times-Bold", 14)
+        canvas.drawCentredString(A4[0] / 2, A4[1] - 3.4 * cm, "Biomedical Signal Processing")
+        canvas.setStrokeColor(HexColor("#111111"))
+        canvas.setLineWidth(0.8)
+        canvas.line(3.2 * cm, A4[1] - 3.75 * cm, A4[0] - 3.2 * cm, A4[1] - 3.75 * cm)
+        canvas.setFont("Times-Bold", 27)
+        canvas.drawCentredString(A4[0] / 2, A4[1] - 6.7 * cm, self.document_label)
+        canvas.setFont("Times-Bold", 17)
+        lines = self.cover_title.split(" | ")
+        y = A4[1] - 8.7 * cm
+        for line in lines:
+            canvas.drawCentredString(A4[0] / 2, y, line)
+            y -= 0.72 * cm
+        canvas.setFont("Times-Roman", 11.5)
+        fields = [
+            ("Name", CONFIG["student_name"]),
+            ("Student ID", CONFIG["student_id"]),
+            ("Instructor", CONFIG["instructor"]),
+            ("Date", CONFIG["date"]),
+        ]
+        y = A4[1] - 13.1 * cm
+        for label, value in fields:
+            canvas.setFont("Times-Bold", 10.5)
+            canvas.drawRightString(A4[0] / 2 - 10, y, f"{label}:")
+            canvas.setFont("Times-Roman", 10.5)
+            canvas.drawString(A4[0] / 2 + 2, y, value)
+            y -= 0.72 * cm
+        canvas.restoreState()
 
     def draw_body(self, canvas, doc):
         canvas.saveState()
@@ -564,7 +599,7 @@ class ReportDoc(BaseDocTemplate):
         canvas.line(2.2 * cm, A4[1] - 1.43 * cm, A4[0] - 2.2 * cm, A4[1] - 1.43 * cm)
         canvas.setFont("Helvetica", 7.5)
         canvas.drawString(2.2 * cm, 1.05 * cm, f"{CONFIG['student_name']} ({CONFIG['student_id']})")
-        canvas.drawRightString(A4[0] - 2.2 * cm, 1.05 * cm, f"Page {doc.page}")
+        canvas.drawRightString(A4[0] - 2.2 * cm, 1.05 * cm, f"Page {doc.page - 1}")
         canvas.restoreState()
 
     def afterFlowable(self, flowable):
@@ -572,7 +607,7 @@ class ReportDoc(BaseDocTemplate):
             name = getattr(flowable.style, "name", "")
             if name in ("H1", "H2"):
                 level = 0 if name == "H1" else 1
-                self.notify("TOCEntry", (level, flowable.getPlainText(), self.page))
+                self.notify("TOCEntry", (level, flowable.getPlainText(), self.page - 1))
 
 
 def build_document(
@@ -625,7 +660,7 @@ def report_story() -> List[Any]:
         for label in [1, 2, 3, 4, 5]
     ]
 
-    story: List[Any] = []
+    story: List[Any] = [NextPageTemplate("body"), PageBreak()]
     story += [
         P("Abstract", ParagraphStyle("AbstractTitle", parent=H1, alignment=TA_CENTER, fontSize=16)),
         P(
@@ -667,15 +702,15 @@ def report_story() -> List[Any]:
         P("The contribution of the project is a fully reproducible workflow built from NumPy and pandas. It includes deterministic dataset acquisition, explicit feature definitions, fold-specific scaling, five classifiers, pooled out-of-fold predictions, confusion matrices, and code that regenerates both required PDF submissions. The evaluation emphasizes macro-F1 because each class should contribute equally, and it reports sensitivity and specificity so that false-negative and false-positive behavior can be interpreted separately."),
         P("2. Dataset and Exploratory Analysis", H1),
         P("2.1 Dataset Description", H2),
-        P("The analysis uses the public Epileptic Seizure Recognition dataset distributed on Kaggle. Each row contains 178 consecutive EEG samples and one integer label from 1 to 5. At the stated sampling frequency of 173.61 Hz, each segment represents approximately 1.025 seconds. Labels 1 through 5 correspond to seizure activity, tumor region, healthy brain area, eyes open, and eyes closed, respectively. The primary binary target maps label 1 to the positive class and labels 2-5 to the negative class."),
+        P("The analysis uses the public Epileptic Seizure Recognition dataset distributed on Kaggle. Each row contains 178 consecutive EEG samples and one integer label from 1 to 5. At the commonly reported sampling rate of approximately 173.61 Hz, each segment represents approximately 1.025 seconds. Labels 1 through 5 correspond to seizure activity, tumor region, healthy brain area, eyes open, and eyes closed, respectively. The primary binary target maps label 1 to the positive class and labels 2-5 to the negative class. The CSV's 11,500 windows were produced by dividing 500 original recordings of approximately 23.6 s into 23 windows each, so 1.025 s is the window duration rather than the original recording duration."),
     ]
     story += make_table(
         ["Property", "Value"],
         [
             ["Segments", f"{METRICS['dataset']['n_segments']:,}"],
             ["Samples per segment", METRICS["dataset"]["n_samples_per_segment"]],
-            ["Sampling frequency", f"{SAMPLING_HZ} Hz"],
-            ["Nominal segment duration", f"{METRICS['dataset']['segment_duration_s']:.4f} s"],
+            ["Sampling frequency", "Approximately 173.61 Hz"],
+            ["Window duration", f"{METRICS['dataset']['segment_duration_s']:.4f} s"],
             ["Classes", METRICS["dataset"]["n_classes"]],
             ["Segments per class", "2,300"],
             ["Missing values", METRICS["dataset"]["missing_values"]],
@@ -724,12 +759,12 @@ def report_story() -> List[Any]:
     story += [
         P("3. Methods", H1),
         P("3.1 Processing Pipeline", H2),
-        P("The processing pipeline is deterministic and fully contained in the repository. It first downloads the public archive when the CSV is absent, checks the expected 180-column tabular layout, separates segment identifiers, 178 signal samples, and labels, and confirms that all values are finite. It then extracts 32 features per segment, creates fixed stratified folds, fits a separate standardizer on each training fold, trains five classifiers, and writes out-of-fold predictions, metrics, and figures. No preprocessing statistic is estimated from validation or test observations."),
+        P("The processing pipeline is deterministic and fully contained in the repository. It first downloads the public archive when the CSV is absent, checks the expected 180-column tabular layout, separates segment identifiers, 178 signal samples, and labels, and confirms that all values are finite. It then extracts 32 features per segment, creates fixed stratified folds, fits a separate standardizer on each training fold, trains five classifiers, and writes out-of-fold predictions, metrics, and figures. No preprocessing statistic is estimated from validation or test observations. The supplied CSV already contains fixed-length windows; the original continuous recordings are unavailable, so band-pass filtering and artifact rejection cannot be applied independently."),
     ]
     story += figure(pipeline_drawing(), "Figure 3. Reproducible analysis pipeline.")
     story += [
         P("3.2 Feature Extraction", H2),
-        P("The feature set was designed to cover four complementary signal properties while remaining small enough for direct inspection. Amplitude and distribution features summarize level and spread. Temporal complexity features describe oscillation and waveform change per sample. Quarter-segment means and standard deviations capture coarse non-stationarity within the 1.025-second window. Spectral features use the real FFT after removing no samples, with power evaluated over 0.5-45 Hz and normalized by the same in-band total for every segment."),
+        P("The feature set was designed to cover four complementary signal properties while remaining small enough for direct inspection. Amplitude and distribution features summarize level and spread. Temporal complexity features describe oscillation and waveform change per sample. Quarter-segment means and standard deviations capture coarse non-stationarity within the 1.025-second window. Spectral features use the real FFT computed on the full 178-sample window without discarding any samples, with power evaluated over 0.5-45 Hz and normalized by the same in-band total for every segment. Wavelet energy features were not included in the current set and are listed as future work."),
     ]
     story += make_table(
         ["Feature family", "Variables", "Count"],
@@ -752,9 +787,9 @@ def report_story() -> List[Any]:
 
         P("4. Results", H1),
         P("4.1 Five-Fold Model Comparison", H2),
-        P("Tables 4 and 5 summarize the five-fold mean and sample standard deviation of accuracy, macro-F1, and ROC-AUC. In the binary task, Gaussian Naive Bayes and LDA reached macro-F1 values of 0.942 and 0.947, respectively. The linear SVM and k-NN reached 0.9692 and 0.9694, followed by softmax regression at 0.9666. The three strongest models were therefore very similar, and k-NN achieved the highest mean macro-F1 by a narrow margin."),
+        P("Tables 4 and 5 summarize the five-fold mean and sample standard deviation of accuracy, macro-F1, and ROC-AUC. In the binary task, Gaussian Naive Bayes and LDA reached macro-F1 values of 0.942 and 0.947, respectively. The linear SVM and k-NN reached 0.9692 and 0.9694, followed by softmax regression at 0.9666. The three strongest models were therefore very similar, and k-NN achieved the highest mean macro-F1 by a narrow margin. Specifically, k-NN and Linear SVM differ by only 0.0002 in mean macro-F1, so this is a near tie; selecting k-NN is a rule-based decision rather than evidence of significant superiority."),
     ]
-    keys = ["GaussianNB", "LDA", "KNN7", "SoftmaxRegression"]
+    keys = ["GaussianNB", "LDA", "LinearSVM", "KNN7", "SoftmaxRegression"]
     names = ["Gaussian NB", "LDA", "Linear SVM", "k-NN (k = 7)", "Softmax regression"]
     rows = []
     for name, key in zip(names, keys):
@@ -806,7 +841,7 @@ def report_story() -> List[Any]:
     )
     story += [
         P("4.3 Five-Class Performance and Error Structure", H2),
-        P(f"The five-class k-NN model achieved accuracy {five_best['accuracy']:.4f}, macro-F1 {five_best['macro_f1']:.4f}, and ROC-AUC {five_best['roc_auc']:.4f}. Seizure remained the strongest class with F1 0.958. Performance decreased for tumor region (F1 0.573) and healthy area (F1 0.603). Eyes-open and eyes-closed classes achieved F1 values of 0.798 and 0.742, respectively. The confusion matrix in Figure 6 shows that most errors are concentrated among the non-seizure states rather than between seizure and non-seizure categories."),
+        P(f"The five-class k-NN model achieved accuracy {five_best['accuracy']:.4f}, macro-F1 0.735, and ROC-AUC {five_best['roc_auc']:.4f}. Seizure remained the strongest class with F1 0.958. Performance decreased for tumor region (F1 0.573) and healthy area (F1 0.603). Eyes-open and eyes-closed classes achieved F1 values of 0.798 and 0.742, respectively. The confusion matrix in Figure 6 shows that most errors are concentrated among the non-seizure states rather than between seizure and non-seizure categories."),
     ]
     story += figure(
         confusion_drawing(
@@ -849,7 +884,7 @@ def report_story() -> List[Any]:
         P("The five-class result provides a more realistic view of discrimination difficulty. Seizure segments remain easy to recognize, but tumor-region, healthy-area, eyes-open, and eyes-closed states overlap substantially. The largest confusion is between tumor and healthy states, which is plausible because both are non-seizure recordings without the strong amplitude pattern of seizure activity. Eyes-open and eyes-closed segments are better separated, reflecting differences in alpha-band power and waveform regularity, yet they still exchange 500 and 268 predictions in the two directions."),
         P("Model complexity does not translate directly into better performance here. Gaussian Naive Bayes is limited by its conditional-independence assumption and reaches the lowest macro-F1 in both tasks. LDA improves by estimating a shared covariance matrix. The linear SVM is strong in the binary task (macro-F1 0.969) but drops to 0.680 in the five-class task, where a separate one-vs-rest margin struggles to resolve overlapping non-seizure states. k-NN performs best by exploiting local similarity in standardized feature space, while softmax regression is within 0.002 macro-F1 in the five-class task and has the highest five-class ROC-AUC. Because the training set is modest and no GPU is needed, the near tie supports reporting several compact baselines rather than assuming that a more complex classifier is automatically superior."),
         P("5.1 Limitations and Clinical Interpretation", H2),
-        P("The most important methodological limitation is the absence of a verified subject identifier in the Kaggle CSV. Segments from the same recording may therefore appear in both training and test folds, which can inflate performance relative to deployment on new patients. The data are also balanced and pre-segmented. Clinical seizure monitoring involves continuous signals, class imbalance, electrode artifacts, medication effects, age variation, and patient-specific seizure morphology. The pipeline also uses handcrafted features rather than learned temporal filters, and the softmax weights describe associations rather than causal mechanisms. For these reasons, the reported metrics are benchmark results and must not be interpreted as clinical validation."),
+        P("The most important methodological limitation is the absence of a verified subject identifier in the Kaggle CSV. Segments from the same recording may therefore appear in both training and test folds, which can inflate performance relative to deployment on new patients. The data are also balanced and pre-segmented. Clinical seizure monitoring involves continuous signals, class imbalance, electrode artifacts, medication effects, age variation, and patient-specific seizure morphology. The pipeline also uses handcrafted features rather than learned temporal filters, and the softmax weights describe associations rather than causal mechanisms. Because the current evaluation uses a segment-level stratified split rather than a subject-independent split, it cannot support claims about generalization to unseen patients and does not constitute clinical validation."),
         P("5.2 Reproducibility and Ethics", H2),
         P("All feature equations, fold assignments, random seeds, model hyperparameters, and evaluation metrics are specified in the repository. The pipeline uses no hidden state, excludes the raw dataset from version control, and records its download URL and CSV hash. The data are public and de-identified; nevertheless, EEG can reveal sensitive health information, so any derived predictions should be handled with appropriate privacy and governance controls."),
         P("6. Reproducibility and Code Availability", H1),
@@ -873,7 +908,7 @@ def report_story() -> List[Any]:
 
 
 def code_document_story() -> List[Any]:
-    story: List[Any] = []
+    story: List[Any] = [NextPageTemplate("body"), PageBreak()]
     story += [
         P("Code Documentation and README", ParagraphStyle("DocTitle", parent=H1, alignment=TA_CENTER, fontSize=16)),
         P("This document explains how to install, run, verify, and regenerate the complete Biomedical Signal Processing course project. It is the PDF version of the repository README and is submitted together with the course design report. The project uses Python 3.12 with NumPy and pandas for analysis and ReportLab for PDF generation; it does not require scikit-learn, SciPy, Matplotlib, a GPU, or proprietary software.", BODY),
@@ -899,7 +934,7 @@ def code_document_story() -> List[Any]:
             ["Two all-English PDFs", "Course report and this code documentation, generated by build_reports.py"],
             ["GitHub link in report", "config.json injects github_url into the report reproducibility section"],
             ["No Word, Markdown, or HTML submission", "Only the two PDF files are submission artifacts; Markdown remains repository documentation"],
-            ["Cover page", "The body PDFs omit the cover; the student will attach a separately designed cover page"],
+            ["Cover page", "Both PDFs include a first-page cover generated from config.json"],
         ],
         [4.2, 9.5],
         "Table D0. Evidence map for the course project requirements.",
@@ -1042,7 +1077,7 @@ def code_document_story() -> List[Any]:
         P("10. Regenerating the Two PDF Deliverables", H1),
         P("Edit config.json so that github_url points to the final public repository. Then execute:"),
         P("python build_reports.py", CODE),
-        P("The script re-reads metrics.json and writes BMSP_Course_Design_Report.pdf and BMSP_Code_Documentation_README.pdf in docs/. It also copies the two files to the parent outputs directory in the course workspace. The PDF header uses student_name and student_id from config.json, while github_url is included in the report's reproducibility section. The separate course cover can be prepared independently."),
+        P("The script re-reads metrics.json and writes BMSP_Course_Design_Report.pdf and BMSP_Code_Documentation_README.pdf in docs/. It also copies the two files to the parent outputs directory in the course workspace. Each PDF includes a first-page cover generated from config.json, and github_url is included in the report's reproducibility section."),
         P("11. Troubleshooting", H1),
         P("If the archive download returns an HTTP error, confirm network access or download the dataset manually from the Kaggle page. If the CSV has a different name, place it at data/Epileptic Seizure Recognition.csv. If a run is interrupted, keep the existing results or choose fresh --results-dir and --figures-dir paths. If PDF generation fails after installation, verify that reportlab is installed and run python -c \"import reportlab; print(reportlab.Version)\". The report builder does not require LaTeX, Word, or external image files."),
         P("12. Data Ethics, License, and Citation", H1),
@@ -1075,9 +1110,28 @@ def validate_pdf(path: Path) -> int | None:
         return None
 
 
+def writable_target(preferred: Path) -> Path:
+    candidates = [
+        preferred,
+        preferred.with_name(f"{preferred.stem}_Revised{preferred.suffix}"),
+        preferred.with_name(f"{preferred.stem}_Final{preferred.suffix}"),
+        preferred.with_name(f"{preferred.stem}_Final2{preferred.suffix}"),
+    ]
+    for candidate in candidates:
+        try:
+            with candidate.open("ab"):
+                pass
+            return candidate
+        except PermissionError:
+            continue
+    raise PermissionError("All report output candidates are currently open.")
+
+
 def main() -> None:
+    report_target = writable_target(REPORT_PATH)
+    readme_target = writable_target(README_PDF_PATH)
     build_document(
-        REPORT_PATH,
+        report_target,
         cover_title=(
             "Interpretable Feature-Based EEG Classification | "
             "for Epileptic Seizure Detection"
@@ -1087,7 +1141,7 @@ def main() -> None:
         story=report_story(),
     )
     build_document(
-        README_PDF_PATH,
+        readme_target,
         cover_title=(
             "Reproducible EEG Seizure Recognition Project | "
             "Code Documentation and Execution Guide"
@@ -1096,7 +1150,7 @@ def main() -> None:
         document_label="Code Documentation / README",
         story=code_document_story(),
     )
-    for path in [REPORT_PATH, README_PDF_PATH]:
+    for path in [report_target, readme_target]:
         pages = validate_pdf(path)
         print(f"Generated {path} ({path.stat().st_size / 1024:.1f} KB, {pages} pages)")
         destination = ROOT.parent / path.name
