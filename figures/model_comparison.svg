@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="450.0" y="30" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#183A62">Five-Fold Mean Macro-F1 by Model</text>
+<rect x="670" y="48" width="12" height="12" fill="#0F766E"/><text x="688" y="59" font-family="Arial" font-size="11" fill="#25384B">Binary macro-F1</text>
+<rect x="796" y="48" width="12" height="12" fill="#1D4ED8"/><text x="814" y="59" font-family="Arial" font-size="11" fill="#25384B">5-class macro-F1</text>
+<line x1="70" y1="368.0" x2="872" y2="368.0" stroke="#DCE3EA"/>
+<text x="62" y="372.0" text-anchor="end" font-family="Arial" font-size="11" fill="#586575">0.0</text>
+<line x1="70" y1="306.0" x2="872" y2="306.0" stroke="#DCE3EA"/>
+<text x="62" y="310.0" text-anchor="end" font-family="Arial" font-size="11" fill="#586575">0.2</text>
+<line x1="70" y1="244.0" x2="872" y2="244.0" stroke="#DCE3EA"/>
+<text x="62" y="248.0" text-anchor="end" font-family="Arial" font-size="11" fill="#586575">0.4</text>
+<line x1="70" y1="182.0" x2="872" y2="182.0" stroke="#DCE3EA"/>
+<text x="62" y="186.0" text-anchor="end" font-family="Arial" font-size="11" fill="#586575">0.6</text>
+<line x1="70" y1="120.0" x2="872" y2="120.0" stroke="#DCE3EA"/>
+<text x="62" y="124.0" text-anchor="end" font-family="Arial" font-size="11" fill="#586575">0.8</text>
+<line x1="70" y1="58.0" x2="872" y2="58.0" stroke="#DCE3EA"/>
+<text x="62" y="62.0" text-anchor="end" font-family="Arial" font-size="11" fill="#586575">1.0</text>
+<rect x="105.2" y="76.1" width="41.7" height="291.9" fill="#0F766E"/>
+<text x="126.0" y="71.1" text-anchor="middle" font-family="Arial" font-size="10" fill="#25384B">0.942</text>
+<rect x="153.5" y="170.9" width="41.7" height="197.1" fill="#1D4ED8"/>
+<text x="174.4" y="165.9" text-anchor="middle" font-family="Arial" font-size="10" fill="#25384B">0.636</text>
+<text x="150.2" y="418" text-anchor="middle" font-family="Arial" font-size="11" fill="#25384B">GaussianNB</text>
+<rect x="265.6" y="74.3" width="41.7" height="293.7" fill="#0F766E"/>
+<text x="286.4" y="69.3" text-anchor="middle" font-family="Arial" font-size="10" fill="#25384B">0.947</text>
+<rect x="313.9" y="151.3" width="41.7" height="216.7" fill="#1D4ED8"/>
+<text x="334.8" y="146.3" text-anchor="middle" font-family="Arial" font-size="10" fill="#25384B">0.699</text>
+<text x="310.6" y="418" text-anchor="middle" font-family="Arial" font-size="11" fill="#25384B">LDA</text>
+<rect x="426.0" y="67.5" width="41.7" height="300.5" fill="#0F766E"/>
+<text x="446.8" y="62.5" text-anchor="middle" font-family="Arial" font-size="10" fill="#25384B">0.969</text>
+<rect x="474.3" y="157.1" width="41.7" height="210.9" fill="#1D4ED8"/>
+<text x="495.2" y="152.1" text-anchor="middle" font-family="Arial" font-size="10" fill="#25384B">0.680</text>
+<text x="471.0" y="418" text-anchor="middle" font-family="Arial" font-size="11" fill="#25384B">LinearSVM</text>
+<rect x="586.4" y="67.5" width="41.7" height="300.5" fill="#0F766E"/>
+<text x="607.2" y="62.5" text-anchor="middle" font-family="Arial" font-size="10" fill="#25384B">0.969</text>
+<rect x="634.7" y="140.2" width="41.7" height="227.8" fill="#1D4ED8"/>
+<text x="655.6" y="135.2" text-anchor="middle" font-family="Arial" font-size="10" fill="#25384B">0.735</text>
+<text x="631.4" y="418" text-anchor="middle" font-family="Arial" font-size="11" fill="#25384B">KNN7</text>
+<rect x="746.8" y="68.4" width="41.7" height="299.6" fill="#0F766E"/>
+<text x="767.6" y="63.4" text-anchor="middle" font-family="Arial" font-size="10" fill="#25384B">0.967</text>
+<rect x="795.1" y="140.8" width="41.7" height="227.2" fill="#1D4ED8"/>
+<text x="816.0" y="135.8" text-anchor="middle" font-family="Arial" font-size="10" fill="#25384B">0.733</text>
+<text x="791.8" y="418" text-anchor="middle" font-family="Arial" font-size="11" fill="#25384B">SoftmaxRegression</text>
+</svg>

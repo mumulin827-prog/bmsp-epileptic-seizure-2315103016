@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="298" viewBox="0 0 300 298">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="150.0" y="30" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#183A62">Binary Confusion Matrix — KNN7</text>
+<rect x="112" y="62" width="80" height="80" fill="rgb(80,160,200)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="152.0" y="108.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#FFFFFF">9143</text>
+<rect x="192" y="62" width="80" height="80" fill="rgb(253,254,254)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="232.0" y="108.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">57</text>
+<rect x="112" y="142" width="80" height="80" fill="rgb(251,253,254)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="152.0" y="188.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">164</text>
+<rect x="192" y="142" width="80" height="80" fill="rgb(214,232,242)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="232.0" y="188.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">2136</text>
+<text x="102" y="106.0" text-anchor="end" font-family="Arial" font-size="11" fill="#25384B">Non-seizure</text>
+<text x="152.0" y="242" text-anchor="middle" font-family="Arial" font-size="11" fill="#25384B">Non-seizure</text>
+<text x="102" y="186.0" text-anchor="end" font-family="Arial" font-size="11" fill="#25384B">Seizure</text>
+<text x="232.0" y="242" text-anchor="middle" font-family="Arial" font-size="11" fill="#25384B">Seizure</text>
+<text x="192.0" y="280" text-anchor="middle" font-family="Arial" font-size="12" fill="#25384B">Predicted label</text>
+<text x="20" y="142.0" transform="rotate(-90 20 142.0)" text-anchor="middle" font-family="Arial" font-size="12" fill="#25384B">True label</text>
+</svg>

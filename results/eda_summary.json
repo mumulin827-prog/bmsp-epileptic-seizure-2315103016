@@ -1,0 +1,24 @@
+{
+  "source": "https://www.kaggle.com/api/v1/datasets/download/harunshimanto/epileptic-seizure-recognition",
+  "csv_sha256": "5ac55c71de5df20d2f47c39300c5b61df18ac5d1c40315e586310b794c32a98b",
+  "n_segments": 11500,
+  "n_samples_per_segment": 178,
+  "sampling_hz": 173.61,
+  "segment_duration_s": 1.0253,
+  "n_classes": 5,
+  "class_counts": {
+    "1:seizure": 2300,
+    "2:tumor region": 2300,
+    "3:healthy area": 2300,
+    "4:eyes open": 2300,
+    "5:eyes closed": 2300
+  },
+  "missing_values": 0,
+  "duplicate_feature_rows": 0,
+  "unique_segment_ids": 11500,
+  "raw_mean": -7.722436248168051,
+  "raw_std": 164.58802877727965,
+  "raw_min": -1885.0,
+  "raw_max": 2047.0,
+  "note": "The Kaggle CSV does not provide a verified subject identifier. Evaluation therefore uses stratified segment-level splits; this limitation is reported explicitly."
+}

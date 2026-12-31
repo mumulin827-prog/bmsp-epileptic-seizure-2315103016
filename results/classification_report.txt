@@ -1,0 +1,30 @@
+Biomedical Signal Processing Course Project
+Epileptic Seizure Recognition — Out-of-Fold Evaluation
+========================================================================
+
+Task: binary
+Best model: KNN7
+Accuracy: 0.9808
+Macro F1: 0.9694
+Weighted F1: 0.9806
+Balanced accuracy: 0.9612
+ROC-AUC: 0.9927
+Sensitivity: 0.9287
+Specificity: 0.9938
+
+  Non-seizure  support=9200 precision=0.9824 recall=0.9938 f1=0.9881
+  Seizure      support=2300 precision=0.9740 recall=0.9287 f1=0.9508
+
+Task: five_class
+Best model: KNN7
+Accuracy: 0.7349
+Macro F1: 0.7349
+Weighted F1: 0.7349
+Balanced accuracy: 0.7349
+ROC-AUC: 0.9293
+
+  Seizure      support=2300 precision=0.9672 recall=0.9487 f1=0.9579
+  Tumor        support=2300 precision=0.5879 recall=0.5596 f1=0.5734
+  Healthy      support=2300 precision=0.6055 recall=0.6013 f1=0.6034
+  Eyes open    support=2300 precision=0.8382 recall=0.7613 f1=0.7979
+  Eyes closed  support=2300 precision=0.6890 recall=0.8035 f1=0.7419

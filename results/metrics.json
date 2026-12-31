@@ -1,0 +1,491 @@
+{
+  "dataset": {
+    "source": "https://www.kaggle.com/api/v1/datasets/download/harunshimanto/epileptic-seizure-recognition",
+    "csv_sha256": "5ac55c71de5df20d2f47c39300c5b61df18ac5d1c40315e586310b794c32a98b",
+    "n_segments": 11500,
+    "n_samples_per_segment": 178,
+    "sampling_hz": 173.61,
+    "segment_duration_s": 1.0253,
+    "n_classes": 5,
+    "class_counts": {
+      "1:seizure": 2300,
+      "2:tumor region": 2300,
+      "3:healthy area": 2300,
+      "4:eyes open": 2300,
+      "5:eyes closed": 2300
+    },
+    "missing_values": 0,
+    "duplicate_feature_rows": 0,
+    "unique_segment_ids": 11500,
+    "raw_mean": -7.722436248168051,
+    "raw_std": 164.58802877727965,
+    "raw_min": -1885.0,
+    "raw_max": 2047.0,
+    "note": "The Kaggle CSV does not provide a verified subject identifier. Evaluation therefore uses stratified segment-level splits; this limitation is reported explicitly."
+  },
+  "protocol": {
+    "random_seed": 2026,
+    "cross_validation": "5-fold stratified",
+    "scaler": "StandardScaler fitted on each training fold only",
+    "feature_count": 32,
+    "models": [
+      "GaussianNB",
+      "LDA",
+      "LinearSVM",
+      "KNN7",
+      "SoftmaxRegression"
+    ],
+    "selection_metric": "mean macro-F1 across folds",
+    "subject_identifier_available": false
+  },
+  "feature_names": [
+    "mean",
+    "std",
+    "min",
+    "max",
+    "median",
+    "iqr",
+    "range",
+    "rms",
+    "skewness",
+    "kurtosis",
+    "zero_crossing_rate",
+    "line_length",
+    "hjorth_activity",
+    "hjorth_mobility",
+    "hjorth_complexity",
+    "q1_mean",
+    "q2_mean",
+    "q3_mean",
+    "q4_mean",
+    "q1_std",
+    "q2_std",
+    "q3_std",
+    "q4_std",
+    "delta_relative_power",
+    "theta_relative_power",
+    "alpha_relative_power",
+    "beta_relative_power",
+    "gamma_relative_power",
+    "spectral_centroid_hz",
+    "spectral_bandwidth_hz",
+    "spectral_entropy",
+    "spectral_edge_95_hz"
+  ],
+  "experiments": {
+    "binary": {
+      "task": "binary",
+      "labels": [
+        0,
+        1
+      ],
+      "display_labels": [
+        "Non-seizure",
+        "Seizure"
+      ],
+      "n_samples": 11500,
+      "class_counts": [
+        9200,
+        2300
+      ],
+      "models": {
+        "GaussianNB": {
+          "accuracy_mean": 0.9630434782608696,
+          "accuracy_sd": 0.0032390574838589586,
+          "macro_f1_mean": 0.9416150123140732,
+          "macro_f1_sd": 0.005036827471887046,
+          "weighted_f1_mean": 0.9628369074074369,
+          "weighted_f1_sd": 0.0032259111584899275,
+          "balanced_accuracy_mean": 0.9367934782608683,
+          "balanced_accuracy_sd": 0.006368790760159376,
+          "roc_auc_mean": 0.9884584120982985,
+          "roc_auc_sd": 0.001361494571799033,
+          "sensitivity_mean": 0.8930434782608675,
+          "sensitivity_sd": 0.014038160253011217,
+          "specificity_mean": 0.9805434782608691,
+          "specificity_sd": 0.004128288916268009
+        },
+        "LDA": {
+          "accuracy_mean": 0.9676521739130435,
+          "accuracy_sd": 0.0030527808141812313,
+          "macro_f1_mean": 0.9473629472958889,
+          "macro_f1_sd": 0.005402989032774971,
+          "weighted_f1_mean": 0.9669703934461568,
+          "weighted_f1_sd": 0.003260659845048089,
+          "balanced_accuracy_mean": 0.9302173913043467,
+          "balanced_accuracy_sd": 0.008507648343711897,
+          "roc_auc_mean": 0.9948426275992439,
+          "roc_auc_sd": 0.0033315895439639063,
+          "sensitivity_mean": 0.8678260869565199,
+          "sensitivity_sd": 0.01775436259921335,
+          "specificity_mean": 0.9926086956521735,
+          "specificity_sd": 0.001308868975955695
+        },
+        "LinearSVM": {
+          "accuracy_mean": 0.9805217391304348,
+          "accuracy_sd": 0.0030496831159565565,
+          "macro_f1_mean": 0.9692334033159262,
+          "macro_f1_sd": 0.00501248897791934,
+          "weighted_f1_mean": 0.9804148672100395,
+          "weighted_f1_sd": 0.0031292154649772783,
+          "balanced_accuracy_mean": 0.9646739130434769,
+          "balanced_accuracy_sd": 0.00845235381249769,
+          "roc_auc_mean": 0.9913532608695652,
+          "roc_auc_sd": 0.0016627276581737932,
+          "sensitivity_mean": 0.9382608695652154,
+          "sensitivity_sd": 0.017567046826814686,
+          "specificity_mean": 0.9910869565217386,
+          "specificity_sd": 0.0011269805083330097
+        },
+        "KNN7": {
+          "accuracy_mean": 0.9807826086956523,
+          "accuracy_sd": 0.0016092830889844886,
+          "macro_f1_mean": 0.9694242620670517,
+          "macro_f1_sd": 0.0027092686843866454,
+          "weighted_f1_mean": 0.9806055985669658,
+          "weighted_f1_sd": 0.0016723086884158935,
+          "balanced_accuracy_mean": 0.9612499999999986,
+          "balanced_accuracy_sd": 0.005031211656970922,
+          "roc_auc_mean": 0.9926916351606806,
+          "roc_auc_sd": 0.0012749196764519394,
+          "sensitivity_mean": 0.928695652173911,
+          "sensitivity_sd": 0.010804150991121008,
+          "specificity_mean": 0.9938043478260864,
+          "specificity_sd": 0.0009094130723196487
+        },
+        "SoftmaxRegression": {
+          "accuracy_mean": 0.9789565217391305,
+          "accuracy_sd": 0.002564848905000475,
+          "macro_f1_mean": 0.9666037361818345,
+          "macro_f1_sd": 0.004305738590212235,
+          "weighted_f1_mean": 0.9787901444619331,
+          "weighted_f1_sd": 0.002661334781872917,
+          "balanced_accuracy_mean": 0.9597826086956509,
+          "balanced_accuracy_sd": 0.007299117401393121,
+          "roc_auc_mean": 0.9936850189035917,
+          "roc_auc_sd": 0.001588806449506867,
+          "sensitivity_mean": 0.9278260869565196,
+          "sensitivity_sd": 0.015325701506099588,
+          "specificity_mean": 0.9917391304347822,
+          "specificity_sd": 0.0011782327928629701
+        }
+      },
+      "best_model": "KNN7",
+      "best_oof_metrics": {
+        "accuracy": 0.9807826086956521,
+        "macro_f1": 0.9694354736181525,
+        "weighted_f1": 0.9806093329061926,
+        "macro_precision": 0.9781935312799432,
+        "macro_recall": 0.9612499999999997,
+        "per_class": [
+          {
+            "label": 0,
+            "support": 9200,
+            "precision": 0.9823788546255505,
+            "recall": 0.9938043478260867,
+            "f1": 0.9880585724315525
+          },
+          {
+            "label": 1,
+            "support": 2300,
+            "precision": 0.9740082079343361,
+            "recall": 0.9286956521739127,
+            "f1": 0.9508123748047524
+          }
+        ],
+        "confusion_matrix": [
+          [
+            9143,
+            57
+          ],
+          [
+            164,
+            2136
+          ]
+        ],
+        "sensitivity": 0.9286956521739127,
+        "specificity": 0.9938043478260867,
+        "balanced_accuracy": 0.9612499999999997,
+        "roc_auc": 0.9926783553875236
+      },
+      "softmax_importance": {
+        "signed_weight_mean": [
+          -0.43138362433586525,
+          0.7292820936757078,
+          -0.3045691353300737,
+          -0.020655671698076354,
+          1.2472915290597815,
+          1.0286028232168913,
+          0.16293917292538662,
+          0.04811946908681757,
+          0.09787919935619634,
+          0.06384664629605226,
+          -0.4097151161065059,
+          1.8190270966803639,
+          -2.0539136791535215,
+          -0.9026414448576595,
+          -1.5519983203458743,
+          -0.2358459294820193,
+          -0.41774798032663546,
+          -0.06629740392378006,
+          -0.21894871790104703,
+          1.3262004614131784,
+          1.3844365459672896,
+          1.2519752958757384,
+          0.8560540669830784,
+          -0.15166436638474556,
+          0.8394609638560506,
+          -0.6241561818318699,
+          0.0076543257866298784,
+          -0.6027352059405209,
+          -0.5868485645971843,
+          1.1435066877900435,
+          -0.668595877446692,
+          0.7441716838607951
+        ],
+        "abs_weight_mean": [
+          0.21569181216793262,
+          0.3646410468378539,
+          0.15228456766503684,
+          0.062304480186573676,
+          0.6236457645298907,
+          0.5143014116084457,
+          0.08146958646269331,
+          0.04919357011792054,
+          0.04893959967809817,
+          0.03192332314802613,
+          0.20485755805325295,
+          0.9095135483401819,
+          1.0269568395767608,
+          0.45132072242882976,
+          0.7759991601729371,
+          0.11792296474100965,
+          0.20887399016331773,
+          0.03613796441917065,
+          0.10947435895052351,
+          0.6631002307065892,
+          0.6922182729836448,
+          0.6259876479378692,
+          0.4280270334915392,
+          0.07583218319237278,
+          0.4197304819280253,
+          0.31207809091593497,
+          0.013621458080151463,
+          0.30136760297026044,
+          0.29342428229859213,
+          0.5717533438950217,
+          0.334297938723346,
+          0.37208584193039757
+        ]
+      }
+    },
+    "five_class": {
+      "task": "five_class",
+      "labels": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "display_labels": [
+        "Seizure",
+        "Tumor",
+        "Healthy",
+        "Eyes open",
+        "Eyes closed"
+      ],
+      "n_samples": 11500,
+      "class_counts": [
+        2300,
+        2300,
+        2300,
+        2300,
+        2300
+      ],
+      "models": {
+        "GaussianNB": {
+          "accuracy_mean": 0.6609565217391304,
+          "accuracy_sd": 0.012990472006396093,
+          "macro_f1_mean": 0.6359491533489848,
+          "macro_f1_sd": 0.012190538728339426,
+          "weighted_f1_mean": 0.6359491533489848,
+          "weighted_f1_sd": 0.012190538728339343,
+          "balanced_accuracy_mean": 0.6609565217391291,
+          "balanced_accuracy_sd": 0.01299047200639605,
+          "roc_auc_mean": 0.9155474243856332,
+          "roc_auc_sd": 0.0028360212976006253
+        },
+        "LDA": {
+          "accuracy_mean": 0.6978260869565217,
+          "accuracy_sd": 0.011350241288875289,
+          "macro_f1_mean": 0.699108353729356,
+          "macro_f1_sd": 0.010998682511573075,
+          "weighted_f1_mean": 0.699108353729356,
+          "weighted_f1_sd": 0.010998682511573129,
+          "balanced_accuracy_mean": 0.6978260869565203,
+          "balanced_accuracy_sd": 0.011350241288875308,
+          "roc_auc_mean": 0.9291241493383742,
+          "roc_auc_sd": 0.004490601541160614
+        },
+        "LinearSVM": {
+          "accuracy_mean": 0.7067826086956522,
+          "accuracy_sd": 0.007708047006722569,
+          "macro_f1_mean": 0.6803887232840244,
+          "macro_f1_sd": 0.009363677832032265,
+          "weighted_f1_mean": 0.6803887232840244,
+          "weighted_f1_sd": 0.00936367783203229,
+          "balanced_accuracy_mean": 0.7067826086956506,
+          "balanced_accuracy_sd": 0.0077080470067226155,
+          "roc_auc_mean": 0.9249778827977316,
+          "roc_auc_sd": 0.0059220019290359156
+        },
+        "KNN7": {
+          "accuracy_mean": 0.7348695652173914,
+          "accuracy_sd": 0.006966026115998361,
+          "macro_f1_mean": 0.7348275199754332,
+          "macro_f1_sd": 0.006312143862402462,
+          "weighted_f1_mean": 0.734827519975433,
+          "weighted_f1_sd": 0.006312143862402455,
+          "balanced_accuracy_mean": 0.7348695652173897,
+          "balanced_accuracy_sd": 0.0069660261159983665,
+          "roc_auc_mean": 0.929357206994329,
+          "roc_auc_sd": 0.002318791499808416
+        },
+        "SoftmaxRegression": {
+          "accuracy_mean": 0.7334782608695651,
+          "accuracy_sd": 0.013481766724968411,
+          "macro_f1_mean": 0.7328833735561104,
+          "macro_f1_sd": 0.013012144363344304,
+          "weighted_f1_mean": 0.7328833735561104,
+          "weighted_f1_sd": 0.013012144363344245,
+          "balanced_accuracy_mean": 0.7334782608695636,
+          "balanced_accuracy_sd": 0.013481766724968326,
+          "roc_auc_mean": 0.9410663516068052,
+          "roc_auc_sd": 0.004587649576528413
+        }
+      },
+      "best_model": "KNN7",
+      "best_oof_metrics": {
+        "accuracy": 0.7348695652173913,
+        "macro_f1": 0.7348874289973237,
+        "weighted_f1": 0.7348874289973238,
+        "macro_precision": 0.7375786089180704,
+        "macro_recall": 0.734869565217391,
+        "per_class": [
+          {
+            "label": 0,
+            "support": 2300,
+            "precision": 0.9671985815602833,
+            "recall": 0.9486956521739127,
+            "f1": 0.9578577699731607
+          },
+          {
+            "label": 1,
+            "support": 2300,
+            "precision": 0.5879396984924621,
+            "recall": 0.5595652173913042,
+            "f1": 0.5734016484735477
+          },
+          {
+            "label": 2,
+            "support": 2300,
+            "precision": 0.6055166374781084,
+            "recall": 0.6013043478260868,
+            "f1": 0.6034031413607563
+          },
+          {
+            "label": 3,
+            "support": 2300,
+            "precision": 0.838200095739588,
+            "recall": 0.7613043478260867,
+            "f1": 0.7979038505349303
+          },
+          {
+            "label": 4,
+            "support": 2300,
+            "precision": 0.6890380313199103,
+            "recall": 0.8034782608695649,
+            "f1": 0.7418707346442237
+          }
+        ],
+        "confusion_matrix": [
+          [
+            2182,
+            66,
+            19,
+            24,
+            9
+          ],
+          [
+            61,
+            1287,
+            786,
+            22,
+            144
+          ],
+          [
+            11,
+            701,
+            1383,
+            24,
+            181
+          ],
+          [
+            2,
+            41,
+            6,
+            1751,
+            500
+          ],
+          [
+            0,
+            94,
+            90,
+            268,
+            1848
+          ]
+        ],
+        "balanced_accuracy": 0.734869565217391,
+        "roc_auc": 0.9293065122873345
+      },
+      "softmax_importance": {
+        "signed_weight_mean": [],
+        "abs_weight_mean": [
+          0.10116483654731548,
+          0.38477943400266224,
+          0.37939006025805144,
+          0.419896646693618,
+          0.23550425723358,
+          0.2917419805277633,
+          0.4198305458390027,
+          0.502038066399618,
+          0.052507586524422,
+          0.09022730557593998,
+          0.2506238337231529,
+          1.033949714901046,
+          0.5495318337096892,
+          0.21026830295990556,
+          1.3031118514012348,
+          0.09801530269243812,
+          0.110064066421984,
+          0.052333762133639695,
+          0.11906619088435919,
+          0.40770597925235935,
+          0.41086891216854504,
+          0.4318246432417624,
+          0.5490040628435165,
+          0.3516448880470989,
+          0.43476573687478515,
+          0.3727776806228376,
+          0.4728710486110308,
+          0.24170315985644555,
+          0.3124461321321647,
+          0.5271321547587922,
+          0.562777469081899,
+          0.24754265170656656
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="618" viewBox="0 0 620 618">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="310.0" y="30" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#183A62">Five Class Confusion Matrix — KNN7</text>
+<rect x="112" y="62" width="96" height="96" fill="rgb(80,160,200)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="160.0" y="116.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#FFFFFF">2182</text>
+<rect x="208" y="62" width="96" height="96" fill="rgb(249,252,253)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="256.0" y="116.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">66</text>
+<rect x="304" y="62" width="96" height="96" fill="rgb(253,254,254)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="352.0" y="116.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">19</text>
+<rect x="400" y="62" width="96" height="96" fill="rgb(253,253,254)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="448.0" y="116.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">24</text>
+<rect x="496" y="62" width="96" height="96" fill="rgb(254,254,254)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="544.0" y="116.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">9</text>
+<rect x="112" y="158" width="96" height="96" fill="rgb(250,252,253)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="160.0" y="212.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">61</text>
+<rect x="208" y="158" width="96" height="96" fill="rgb(151,198,222)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="256.0" y="212.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#FFFFFF">1287</text>
+<rect x="304" y="158" width="96" height="96" fill="rgb(191,220,235)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="352.0" y="212.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">786</text>
+<rect x="400" y="158" width="96" height="96" fill="rgb(253,254,254)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="448.0" y="212.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">22</text>
+<rect x="496" y="158" width="96" height="96" fill="rgb(243,248,251)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="544.0" y="212.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">144</text>
+<rect x="112" y="254" width="96" height="96" fill="rgb(254,254,254)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="160.0" y="308.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">11</text>
+<rect x="208" y="254" width="96" height="96" fill="rgb(198,224,237)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="256.0" y="308.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">701</text>
+<rect x="304" y="254" width="96" height="96" fill="rgb(144,194,220)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="352.0" y="308.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#FFFFFF">1383</text>
+<rect x="400" y="254" width="96" height="96" fill="rgb(253,253,254)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="448.0" y="308.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">24</text>
+<rect x="496" y="254" width="96" height="96" fill="rgb(240,247,250)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="544.0" y="308.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">181</text>
+<rect x="112" y="350" width="96" height="96" fill="rgb(254,254,254)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="160.0" y="404.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">2</text>
+<rect x="208" y="350" width="96" height="96" fill="rgb(251,253,253)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="256.0" y="404.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">41</text>
+<rect x="304" y="350" width="96" height="96" fill="rgb(254,254,254)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="352.0" y="404.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">6</text>
+<rect x="400" y="350" width="96" height="96" fill="rgb(114,178,210)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="448.0" y="404.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#FFFFFF">1751</text>
+<rect x="496" y="350" width="96" height="96" fill="rgb(214,233,242)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="544.0" y="404.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">500</text>
+<rect x="112" y="446" width="96" height="96" fill="rgb(255,255,255)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="160.0" y="500.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">0</text>
+<rect x="208" y="446" width="96" height="96" fill="rgb(247,250,252)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="256.0" y="500.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">94</text>
+<rect x="304" y="446" width="96" height="96" fill="rgb(247,251,252)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="352.0" y="500.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">90</text>
+<rect x="400" y="446" width="96" height="96" fill="rgb(233,243,248)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="448.0" y="500.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#14293D">268</text>
+<rect x="496" y="446" width="96" height="96" fill="rgb(106,174,208)" stroke="#FFFFFF" stroke-width="2"/>
+<text x="544.0" y="500.0" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#FFFFFF">1848</text>
+<text x="102" y="114.0" text-anchor="end" font-family="Arial" font-size="11" fill="#25384B">Seizure</text>
+<text x="160.0" y="562" text-anchor="middle" font-family="Arial" font-size="11" fill="#25384B">Seizure</text>
+<text x="102" y="210.0" text-anchor="end" font-family="Arial" font-size="11" fill="#25384B">Tumor</text>
+<text x="256.0" y="562" text-anchor="middle" font-family="Arial" font-size="11" fill="#25384B">Tumor</text>
+<text x="102" y="306.0" text-anchor="end" font-family="Arial" font-size="11" fill="#25384B">Healthy</text>
+<text x="352.0" y="562" text-anchor="middle" font-family="Arial" font-size="11" fill="#25384B">Healthy</text>
+<text x="102" y="402.0" text-anchor="end" font-family="Arial" font-size="11" fill="#25384B">Eyes open</text>
+<text x="448.0" y="562" text-anchor="middle" font-family="Arial" font-size="11" fill="#25384B">Eyes open</text>
+<text x="102" y="498.0" text-anchor="end" font-family="Arial" font-size="11" fill="#25384B">Eyes closed</text>
+<text x="544.0" y="562" text-anchor="middle" font-family="Arial" font-size="11" fill="#25384B">Eyes closed</text>
+<text x="352.0" y="600" text-anchor="middle" font-family="Arial" font-size="12" fill="#25384B">Predicted label</text>
+<text x="20" y="302.0" transform="rotate(-90 20 302.0)" text-anchor="middle" font-family="Arial" font-size="12" fill="#25384B">True label</text>
+</svg>

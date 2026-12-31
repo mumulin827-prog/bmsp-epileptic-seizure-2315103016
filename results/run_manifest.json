@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-12-31T09:24:50Z",
+  "runtime_seconds": 12.48,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "n_rows": 11500,
+  "n_raw_samples": 178,
+  "n_engineered_features": 32,
+  "models": [
+    "GaussianNB",
+    "LDA",
+    "LinearSVM",
+    "KNN7",
+    "SoftmaxRegression"
+  ],
+  "folds": 5,
+  "seed": 2026
+}

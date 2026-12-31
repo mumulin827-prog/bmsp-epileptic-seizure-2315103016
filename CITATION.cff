@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Interpretable Feature-Based EEG Classification for Epileptic Seizure Detection"
+message: "Please cite the dataset and methodological references listed in README.md."
+authors:
+  - family-names: Lin
+    given-names: Runze
+version: 1.0.0
+date-released: 2027-01-05
+license: MIT
